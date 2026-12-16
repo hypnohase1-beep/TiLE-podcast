@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TiLe Podcast – Website-Editor</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+body{min-height:100vh}.editor-top{position:sticky;top:0;z-index:5;background:#f5f0e7ed;backdrop-filter:blur(10px);padding:16px 4%;border-bottom:1px solid #e2d8c9;display:flex;align-items:center;justify-content:space-between;gap:15px}.editor-top h1{font:normal 25px Georgia,serif}.editor-top h1 span{color:var(--accent)}.editor-actions{display:flex;gap:10px;align-items:center}.editor-actions button,.panel button{border:0;border-radius:5px;padding:11px 16px;background:var(--brown);color:white;cursor:pointer}.editor-actions .secondary,.panel .secondary{background:#e5dccf;color:var(--brown)}.layout{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:24px;padding:25px 4%;align-items:start}.panel,.preview{background:#fffaf2;border:1px solid #e2d8c9;border-radius:12px;padding:22px}.panel h2,.preview h2{font:normal 25px Georgia,serif;margin:0 0 18px}.field{margin:15px 0}.field label{display:block;font-size:13px;color:var(--brown);margin-bottom:7px}.field input,.field textarea{width:100%;padding:11px;border:1px solid #d8cbbb;border-radius:5px;background:#fffdf9;color:var(--dark);font:14px Arial}.field textarea{min-height:85px;resize:vertical}.team-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.status{font-size:13px;color:var(--muted);margin-left:8px}.preview-frame{width:100%;height:760px;border:1px solid #e2d8c9;border-radius:8px;background:white}.help{font-size:12px;color:var(--muted);line-height:1.6;margin-top:15px}.message{padding:10px;background:#e9e0d3;border-radius:5px;margin-top:12px;font-size:13px;display:none}.message.show{display:block}@media(max-width:900px){.layout{grid-template-columns:1fr}.preview-frame{height:650px}}@media(max-width:500px){.editor-top{align-items:flex-start;flex-direction:column}.team-inputs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="editor-top">
+  <h1>TiLe <span>Website-Editor</span></h1>
+  <div class="editor-actions">
+    <a class="button" style="margin:0;padding:11px 16px" href="/" target="_blank">Webseite ansehen</a>
+    <button id="saveTop">Speichern</button>
+  </div>
+</div>
+
+<main class="layout">
+  <section class="panel">
+    <h2>Inhalte bearbeiten</h2>
+    <p style="font-size:13px;color:#817667;line-height:1.6">Ändere die Texte links und sieh rechts die Vorschau. Mit „Speichern“ werden die Änderungen auf deiner Webseite übernommen.</p>
+
+    <div class="field"><label for="heroEyebrow">Kleine Überschrift</label><input id="heroEyebrow"></div>
+    <div class="field"><label for="heroTitle">Haupttitel</label><input id="heroTitle"></div>
+    <div class="field"><label for="heroSubtitle">Untertitel</label><input id="heroSubtitle"></div>
+    <div class="field"><label for="aboutText">Über uns</label><textarea id="aboutText"></textarea></div>
+    <div class="field"><label for="contactText">Kontakttext</label><textarea id="contactText"></textarea></div>
+    <div class="field"><label for="email">E-Mail-Adresse</label><input id="email" type="email"></div>
+
+    <h2 style="margin-top:25px">Team</h2>
+    <div class="team-inputs">
+      <div class="field"><label for="team0">Moderator 1</label><input id="team0"></div>
+      <div class="field"><label for="team1">Moderator 2</label><input id="team1"></div>
+      <div class="field"><label for="team2">Moderator 3</label><input id="team2"></div>
+      <div class="field"><label for="team3">Moderator 4</label><input id="team3"></div>
+    </div>
+
+    <button id="save">Änderungen speichern</button>
+    <button class="secondary" id="reset" type="button">Standardtexte laden</button>
+    <div class="message" id="message" role="status"></div>
+    <p class="help">Der Spotify-Player wird automatisch von Spotify geladen. Hier musst du einzelne Folgen nicht eintragen. Für diese Seite ist Cloudflare Access als Login-Schutz vorgesehen.</p>
+  </section>
+
+  <section class="preview">
+    <h2>Live-Vorschau</h2>
+    <iframe class="preview-frame" id="preview" title="Vorschau der TiLe-Podcast-Webseite" src="/"></iframe>
+  </section>
+</main>
+<script src="/editor.js"></script>
+</body>
+</html>
